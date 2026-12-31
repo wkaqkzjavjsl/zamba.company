@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>(주) ZB 컴퍼니 | 잠바 회사</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff9f2;
+      --card: #ffffff;
+      --ink: #4a3b3c;
+      --muted: #8b7677;
+      --pink: #ff9eb5;
+      --pink-soft: #ffe6ed;
+      --mint: #8ce0c6;
+      --mint-soft: #e3f9f2;
+      --yellow: #ffd97d;
+      --yellow-soft: #fff5d6;
+      --lavender: #c7b8ff;
+      --lavender-soft: #f1edff;
+      --shadow: 0 10px 24px rgba(255, 158, 181, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Gowun Dodum', sans-serif;
+      background: var(--bg);
+      background-image: radial-gradient(#ffdce5 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 20px 14px 48px;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 28px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      border: 3px solid #fff;
+      text-align: center;
+    }
+
+    .card.gallery-card {
+      padding: 24px 12px;
+    }
+
+    h1, h2, h3, .badge, button {
+      font-family: 'Jua', sans-serif;
+      font-weight: 400;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--yellow-soft);
+      color: #a16f00;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .mascots {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin: 12px 0;
+    }
+
+    .mascot {
+      width: 88px;
+      height: 88px;
+      animation: bounce 2.2s infinite ease-in-out;
+    }
+    .mascot:nth-child(2) { animation-delay: 0.35s; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #ff6f91;
+      margin-bottom: 6px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .intro-text {
+      background: var(--pink-soft);
+      border-radius: 20px;
+      padding: 16px;
+      font-size: 15px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 주요 사업 그리드 */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .service-box {
+      border-radius: 20px;
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .service-box.font { background: var(--mint-soft); }
+    .service-box.char { background: var(--yellow-soft); }
+    .service-box.talk { background: var(--lavender-soft); }
+    .service-icon { font-size: 26px; }
+    .service-name {
+      font-family: 'Jua', sans-serif;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    /* 글꼴 이미지 갤러리 */
+    .font-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 12px;
+    }
+    .font-img-card {
+      background: #fffdfb;
+      border: 2px solid #ffe0e8;
+      border-radius: 18px;
+      padding: 8px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .font-img-card:hover {
+      transform: scale(1.01);
+      box-shadow: 0 8px 18px rgba(255, 158, 181, 0.25);
+    }
+    .font-img-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      image-rendering: -webkit-optimize-contrast;
+    }
+    .font-caption {
+      font-size: 14px;
+      color: var(--muted);
+      padding: 10px 6px 4px;
+    }
+    .zoom-hint {
+      display: inline-block;
+      background: var(--pink-soft);
+      color: #d6456b;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* 이미지 확대 모달 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      cursor: zoom-out;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 92vh;
+      border-radius: 12px;
+      background: #fff;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    /* 문의 폼 */
+    .target-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .target-card {
+      border: 2px solid #f0e3e5;
+      background: #fffafb;
+      border-radius: 18px;
+      padding: 12px 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .target-card.active {
+      border-color: var(--pink);
+      background: var(--pink-soft);
+      transform: scale(1.02);
+    }
+    .target-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 16px;
+    }
+    .target-num {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 92px;
+      border: 2px solid #ffe0e8;
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      resize: none;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .send-btn {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, #ff8fab, #ffb3c6);
+      color: #fff;
+      font-size: 18px;
+      padding: 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(255, 143, 171, 0.35);
+    }
+    .send-btn:active { transform: scale(0.98); }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff9fa;
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    .copy-btn {
+      border: none;
+      background: var(--yellow);
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.8;
+    }
+
+    /* 토스트 */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(74, 59, 60, 0.92);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 999;
+      white-space: nowrap;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 히어로 소개 -->
+    <section class="card">
+      <span class="badge">✨ 잠바 회사 (ZB COMPANY) 소개서</span>
+      <div class="mascots">
+        <!-- 귀여운 잠자리 -->
+        <svg class="mascot" viewBox="0 0 100 100">
+          <ellipse cx="28" cy="46" rx="22" ry="10" transform="rotate(-18 28 46)" fill="#c7f9cc" stroke="#4a3b3c" stroke-width="3"/>
+          <ellipse cx="72" cy="46" rx="22" ry="10" transform="rotate(18 72 46)" fill="#c7f9cc" stroke="#4a3b3c" stroke-width="3"/>
+          <ellipse cx="50" cy="60" rx="11" ry="24" fill="#8ce0c6" stroke="#4a3b3c" stroke-width="3"/>
+          <circle cx="50" cy="34" r="14" fill="#ffd97d" stroke="#4a3b3c" stroke-width="3"/>
+          <circle cx="44" cy="32" r="2.5" fill="#4a3b3c"/>
+          <circle cx="56" cy="32" r="2.5" fill="#4a3b3c"/>
+          <path d="M46 39 Q50 43 54 39" fill="none" stroke="#4a3b3c" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <!-- 귀여운 바퀴벌레 (다리 6개) -->
+        <svg class="mascot" viewBox="0 0 100 100">
+          <!-- 왼쪽 다리 3개 -->
+          <path d="M30 48 Q16 44 12 52" fill="none" stroke="#4a3b3c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M28 60 Q14 60 10 68" fill="none" stroke="#4a3b3c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M32 72 Q18 76 16 84" fill="none" stroke="#4a3b3c" stroke-width="3" stroke-linecap="round"/>
+          <!-- 오른쪽 다리 3개 -->
+          <path d="M70 48 Q84 44 88 52" fill="none" stroke="#4a3b3c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M72 60 Q86 60 90 68" fill="none" stroke="#4a3b3c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M68 72 Q82 76 84 84" fill="none" stroke="#4a3b3c" stroke-width="3" stroke-linecap="round"/>
+          <!-- 더듬이 -->
+          <path d="M42 28 Q30 10 18 16" fill="none" stroke="#4a3b3c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M58 28 Q70 10 82 16" fill="none" stroke="#4a3b3c" stroke-width="3" stroke-linecap="round"/>
+          <!-- 몸통 -->
+          <ellipse cx="50" cy="58" rx="22" ry="28" fill="#d99b82" stroke="#4a3b3c" stroke-width="3"/>
+          <!-- 눈, 볼터치, 입 -->
+          <circle cx="42" cy="42" r="3" fill="#4a3b3c"/>
+          <circle cx="58" cy="42" r="3" fill="#4a3b3c"/>
+          <circle cx="36" cy="48" r="4" fill="#ff9eb5" opacity="0.8"/>
+          <circle cx="64" cy="48" r="4" fill="#ff9eb5" opacity="0.8"/>
+          <path d="M45 48 Q50 53 55 48" fill="none" stroke="#4a3b3c" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>(주) ZB 컴퍼니</h1>
+      <p class="sub">잠바 회사 · 잠자리 바퀴벌레</p>
+      <div class="intro-text">
+        <p>안녕하세요. <strong>(주) ZB 컴퍼니</strong>입니다. 우리 회사는 어떤 일을 할까요? 함께 알아봅시다.</p>
+        <p>우리 회사는 <strong>폰트(글꼴) 만들기</strong> 사업을 기본으로 운영하고 있습니다. 그뿐만이 아닙니다! ZB 컴퍼니는 <strong>캐릭터 만들기, 고민상담</strong> 등의 사업도 함께 운영합니다.</p>
+        <p>ZB 컴퍼니는 고객 여러분들의 의견을 귀기울여 듣습니다. 아무리 사소한 의견이라도 무시하지 않고, 회사를 발전시키는 귀중한 의견으로 생각하며 존중하겠습니다.</p>
+        <p>여러분, 어떤 일이 생기든지 ZB 컴퍼니를 찾아와주세요! 우리 회사에서 바로 해결해 드리겠습니다. 열심히 발전해 나가는 ZB 컴퍼니가 되도록 노력하겠습니다. 감사합니다.</p>
+      </div>
+    </section>
+
+    <!-- 주요 사업 영역 -->
+    <section class="card">
+      <h2>🌈 우리 회사가 하는 일</h2>
+      <p class="sub">고객님들의 다양한 이야기를 기다려요!</p>
+      <div class="service-grid">
+        <div class="service-box font">
+          <div class="service-icon">✍️</div>
+          <div class="service-name">폰트 만들기</div>
+        </div>
+        <div class="service-box char">
+          <div class="service-icon">🐥</div>
+          <div class="service-name">캐릭터 만들기</div>
+        </div>
+        <div class="service-box talk">
+          <div class="service-icon">💬</div>
+          <div class="service-name">고민상담</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZB 오리지널 글꼴 이미지 모음 -->
+    <section class="card gallery-card">
+      <h2>🧸 ZB 오리지널 글꼴 모음</h2>
+      <p class="sub">ZB 컴퍼니만의 귀여운 손글씨를 구경해 보세요!</p>
+      <span class="zoom-hint">🔍 이미지를 누르면 크게 볼 수 있어요</span>
+
+      <div class="font-gallery">
+        <div class="font-img-card" onclick="openLightbox('fontImg1')">
+          <img id="fontImg1" src="font1.png" alt="나는야 잠자리, 느릿느릿 달팽이, 자몽 아이스티 글꼴" />
+          <p class="font-caption">나는야 잠자리 · 느릿느릿 달팽이 · 자몽 아이스티</p>
+        </div>
+        <div class="font-img-card" onclick="openLightbox('fontImg2')">
+          <img id="fontImg2" src="font2.png" alt="나는야 바퀴벌레, 해맑은 고양이, 복숭아 아이스티 글꼴" />
+          <p class="font-caption">나는야 바퀴벌레 · 해맑은 고양이 · 복숭아 아이스티</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 문자 전송 폼 -->
+    <section class="card">
+      <h2>💌 문자 보내기</h2>
+      <p class="sub">받는 곳을 고르고 전송하면 문자 앱이 열려요!</p>
+      <div class="target-grid">
+        <div class="target-card active" onclick="selectTarget('cs', this)">
+          <div class="target-title">🎧 고객센터</div>
+          <div class="target-num">010-2026-0953</div>
+        </div>
+        <div class="target-card" onclick="selectTarget('hr', this)">
+          <div class="target-title">🙋 직원 채용</div>
+          <div class="target-num">010-8373-8928</div>
+        </div>
+      </div>
+      <textarea id="msgInput" placeholder="문의, 고민상담, 응원 메시지를 적어주세요!"></textarea>
+      <button class="send-btn" onclick="sendSMS()">문자로 바로 보내기 ✈️</button>
+
+      <div style="margin-top: 16px;">
+        <div class="contact-row">
+          <span>🎧 고객센터: 010-2026-0953</span>
+          <button class="copy-btn" onclick="copyText('010-2026-0953')">복사</button>
+        </div>
+        <div class="contact-row">
+          <span>🙋 직원 채용: 010-8373-8928</span>
+          <button class="copy-btn" onclick="copyText('010-8373-8928')">복사</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>©️ (주) ZB 컴퍼니 (잠자리 바퀴벌레)</strong><br>
+      디자인 담당 대표 : 신수아 | 아이디어 담당 대표 : 김가은<br>
+      직원 채용 문의 : 010-8373-8928 | 고객센터 : 010-2026-0953
+    </footer>
+  </div>
+
+  <!-- 확대 보기 모달 -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">닫기 ✕</button>
+    <img id="lightboxImg" src="" alt="확대 이미지" />
+  </div>
+
+  <div id="toast">복사되었습니다!</div>
+
+  <script>
+    // 이미지 확대 보기
+    function openLightbox(imgId) {
+      const src = document.getElementById(imgId).src;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    // 수신처 선택 & 문자 전송
+    let targetPhone = '010-2026-0953';
+    let targetLabel = '고객센터';
+
+    function selectTarget(type, el) {
+      document.querySelectorAll('.target-card').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      if (type === 'cs') {
+        targetPhone = '010-2026-0953';
+        targetLabel = '고객센터';
+      } else {
+        targetPhone = '010-8373-8928';
+        targetLabel = '직원 채용';
+      }
+    }
+
+    function sendSMS() {
+      const msg = document.getElementById('msgInput').value.trim();
+      if (!msg) {
+        showToast('메시지를 먼저 입력해 주세요!');
+        return;
+      }
+      const cleanPhone = targetPhone.replace(/-/g, '');
+      const fullText = `[ZB컴퍼니 ${targetLabel} 문의]\n${msg}`;
+      copyText(fullText, false);
+      showToast('문자 앱으로 연결합니다!');
+      window.location.href = `sms:${cleanPhone}?body=${encodeURIComponent(fullText)}`;
+    }
+
+    function copyText(text, alertMsg = true) {
+      navigator.clipboard.writeText(text).then(() => {
+        if (alertMsg) showToast(`복사 완료: ${text}`);
+      }).catch(() => {});
+    }
+
+    function showToast(text) {
+      const t = document.getElementById('toast');
+      t.textContent = text;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>
